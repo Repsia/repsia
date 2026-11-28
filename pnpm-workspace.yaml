@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - tools/*
+  - examples
+  - examples/*
+  - spikes
+  - spikes/*
+
+engineStrict: true
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+strictDepBuilds: true
+
+trustPolicyExclude:
+  - undici-types@6.21.0
