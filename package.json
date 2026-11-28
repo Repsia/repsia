@@ -1,0 +1,40 @@
+{
+  "name": "repsia",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test a pull request against a pool of PII-scrubbed production requests",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Repsia/repsia.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "tsc --build tsconfig.build.json",
+    "changeset": "changeset",
+    "check:comments": "node tools/repo-checks/src/comments/cli.ts",
+    "check:commits": "commitlint",
+    "check:dco": "node tools/repo-checks/src/dco/cli.ts",
+    "format": "prettier --write .",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "test": "vitest run",
+    "typecheck": "tsc --build tsconfig.json"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}

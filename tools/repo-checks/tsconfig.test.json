@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "test",
+    "outDir": ".tsbuild/test",
+    "tsBuildInfoFile": ".tsbuild/test/tsconfig.test.tsbuildinfo",
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["test"],
+  "exclude": ["test/fixtures"],
+  "references": [{ "path": "./tsconfig.build.json" }]
+}
