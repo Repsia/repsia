@@ -17,9 +17,10 @@ runs inside other people's services, so it must work on older Node releases than
   APIs missing on the oldest supported release.
 - TypeScript 6.0, strict, with project references: each package has a solution `tsconfig.json`, a
   build project for `src` and a test project for `test`.
-- ESLint with typescript-eslint `strictTypeChecked` and `stylisticTypeChecked`, and Prettier for
-  formatting.
-- Vitest with one root configuration that treats each package as a project.
+- ESLint with the `@eslint/js` recommended rules and typescript-eslint `strictTypeChecked` and
+  `stylisticTypeChecked`, and Prettier for formatting.
+- Vitest with one root configuration that treats each package as a project. Vite is declared
+  explicitly because Vitest requires it as a peer.
 - Changesets for versioning and commitlint for commit messages. There is no release workflow.
 
 ## Consequences

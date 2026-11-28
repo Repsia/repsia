@@ -72,6 +72,7 @@ Maintainers must configure a ruleset for `main` with these requirements:
 These cannot be set from files in the repository:
 
 - Enable private vulnerability reporting.
+- Enable the dependency graph, which the dependency review check needs.
 - Enable secret scanning and push protection.
 - Require actions to be pinned to a full-length commit SHA.
 - Set the default workflow token permissions to read-only.
