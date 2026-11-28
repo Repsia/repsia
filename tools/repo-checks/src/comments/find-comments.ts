@@ -1,3 +1,4 @@
+import { extname } from "node:path";
 import ts from "typescript";
 
 export interface ForbiddenComment {
@@ -12,15 +13,26 @@ interface SourceScan {
 }
 
 const describedExpectErrorDirective = /^\/\/ @ts-expect-error: \S.{8,}\S\s*$/;
+const typeCheckedExtensions = new Set([".ts", ".tsx", ".mts", ".cts"]);
 
 export function findForbiddenComments(sourceText: string, fileName: string): ForbiddenComment[] {
   const sourceFile = ts.createSourceFile(fileName, sourceText, ts.ScriptTarget.Latest, true);
+  assertParsable(sourceFile);
   const { commentRanges, jsxTextNodes } = scanSourceFile(sourceFile);
   return [...commentRanges.values()]
     .filter((range) => !jsxTextNodes.some((node) => startsInside(range, node)))
-    .filter((range) => !isAllowedDirective(sourceText.slice(range.pos, range.end)))
+    .filter((range) => !isAllowedDirective(sourceFile, range))
     .sort((first, second) => first.pos - second.pos)
     .map((range) => describeComment(sourceFile, range));
+}
+
+function assertParsable(sourceFile: ts.SourceFile): void {
+  const program = ts.createProgram([], { allowJs: true, noLib: true, types: [] });
+  const [syntaxError] = program.getSyntacticDiagnostics(sourceFile);
+  if (syntaxError !== undefined) {
+    const reason = ts.flattenDiagnosticMessageText(syntaxError.messageText, " ");
+    throw new Error(`Cannot parse ${sourceFile.fileName}: ${reason}`);
+  }
 }
 
 function scanSourceFile(sourceFile: ts.SourceFile): SourceScan {
@@ -52,8 +64,17 @@ function startsInside(range: ts.CommentRange, node: ts.Node): boolean {
   return range.pos >= node.pos && range.pos < node.end;
 }
 
-function isAllowedDirective(commentText: string): boolean {
-  return describedExpectErrorDirective.test(commentText);
+function isAllowedDirective(sourceFile: ts.SourceFile, range: ts.CommentRange): boolean {
+  return (
+    typeCheckedExtensions.has(extname(sourceFile.fileName)) &&
+    startsItsLine(sourceFile.text, range) &&
+    describedExpectErrorDirective.test(sourceFile.text.slice(range.pos, range.end))
+  );
+}
+
+function startsItsLine(sourceText: string, range: ts.CommentRange): boolean {
+  const lineStart = sourceText.lastIndexOf("\n", range.pos) + 1;
+  return sourceText.slice(lineStart, range.pos).trim() === "";
 }
 
 function describeComment(sourceFile: ts.SourceFile, range: ts.CommentRange): ForbiddenComment {

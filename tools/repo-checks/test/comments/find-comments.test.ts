@@ -75,4 +75,43 @@ describe("findForbiddenComments", () => {
 
     expect(findForbiddenComments(source, "a.ts")).toHaveLength(1);
   });
+
+  it.each(["a.js", "a.cjs", "a.mjs", "a.jsx"])(
+    "reports an expect-error directive in the unchecked file %s",
+    (fileName) => {
+      const source = lines(
+        "// @ts-expect-error: nothing type checks this file",
+        "export const a = 1;",
+      );
+
+      expect(findForbiddenComments(source, fileName)).toHaveLength(1);
+    },
+  );
+
+  it("reports an expect-error directive that trails code", () => {
+    const source = "export const a = 1; // @ts-expect-error: this suppresses nothing at all";
+
+    expect(findForbiddenComments(source, "a.ts")).toHaveLength(1);
+  });
+
+  it("allows an indented expect-error directive", () => {
+    const source = lines(
+      "export function read() {",
+      "  // @ts-expect-error: the invalid type is the behaviour under test",
+      '  const a: number = "a";',
+      "  return a;",
+      "}",
+    );
+
+    expect(findForbiddenComments(source, "a.mts")).toEqual([]);
+  });
+
+  it.each([
+    ["an opening HTML-like comment", "a.cjs", lines("<!-- note", "module.exports = 1;")],
+    ["a closing HTML-like comment", "a.js", lines("--> note", "module.exports = 1;")],
+    ["a syntax error", "a.ts", "export const = ;"],
+    ["type syntax in JavaScript", "a.js", "export const a: number = 1;"],
+  ])("fails closed and names the file on %s", (_case, fileName, source) => {
+    expect(() => findForbiddenComments(source, fileName)).toThrow(`Cannot parse ${fileName}`);
+  });
 });

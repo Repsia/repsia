@@ -13,9 +13,10 @@ reviewable records. A rule that depends on reviewers erodes.
 
 `pnpm check:comments` parses every tracked or untracked, not ignored, `.ts`, `.tsx`, `.mts`, `.cts`,
 `.js`, `.jsx`, `.mjs` and `.cjs` file with the TypeScript parser and fails on any comment. The one
-exception is `// @ts-expect-error: <description of at least 10 characters>`. Shebang lines are not
-comments. It exits 0 when clean, 1 on findings and 2 when it cannot check, including when there is
-nothing to check. The directory `tools/repo-checks/test/fixtures/` holds the file that proves the
+exception is `// @ts-expect-error: <description of at least 10 characters>`, alone on its line in a
+TypeScript file, because only there does the compiler give it a meaning. Shebang lines are not
+comments. It exits 0 when clean, 1 on findings and 2 when it cannot check, including a file with a
+syntax error (which covers HTML-like comments) and when there is nothing to check. The directory `tools/repo-checks/test/fixtures/` holds the file that proves the
 check fails, and only explicit paths scan it.
 
 ## Consequences
