@@ -19,6 +19,8 @@ A tool that handles production data is an attractive supply-chain target from it
 - Gitleaks runs from its official image, with no network, over the full history. Its configuration
   extends the default rules and rejects environment and key files. The published gitleaks action
   requires a paid licence for organisations.
+- Gitleaks never reads binary files, so `pnpm check:secret-files` separately rejects environment and
+  key file names anywhere in the history of the checked commit.
 - pnpm refuses unreviewed install scripts, exotic transitive sources, versions younger than three
   days and trust downgrades. `undici-types@6.21.0`, a type-only dependency of `@types/node` 22, is
   the single exception to the downgrade rule: it was published by the same maintainer from the same

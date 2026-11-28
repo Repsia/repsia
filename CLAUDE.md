@@ -5,19 +5,20 @@ Repsia tests a pull request against PII-scrubbed production requests. Read
 
 ## Commands
 
-| Task                  | Command                                 |
-| --------------------- | --------------------------------------- |
-| Install               | `pnpm install --frozen-lockfile`        |
-| Lint and format check | `pnpm lint`                             |
-| Apply formatting      | `pnpm format`                           |
-| Type check            | `pnpm typecheck`                        |
-| Test everything       | `pnpm test`                             |
-| Test one package      | `pnpm --filter <name> test`             |
-| Build                 | `pnpm build`                            |
-| Reject comments       | `pnpm check:comments`                   |
-| Check commit messages | `pnpm check:commits --from origin/main` |
-| Check sign-offs       | `pnpm check:dco origin/main..HEAD`      |
-| Add a changeset       | `pnpm changeset`                        |
+| Task                             | Command                                 |
+| -------------------------------- | --------------------------------------- |
+| Install                          | `pnpm install --frozen-lockfile`        |
+| Lint and format check            | `pnpm lint`                             |
+| Apply formatting                 | `pnpm format`                           |
+| Type check                       | `pnpm typecheck`                        |
+| Test everything                  | `pnpm test`                             |
+| Test one package                 | `pnpm --filter <name> test`             |
+| Build                            | `pnpm build`                            |
+| Reject comments                  | `pnpm check:comments`                   |
+| Check commit messages            | `pnpm check:commits --from origin/main` |
+| Check sign-offs                  | `pnpm check:dco origin/main..HEAD`      |
+| Reject environment and key files | `pnpm check:secret-files`               |
+| Add a changeset                  | `pnpm changeset`                        |
 
 Before finishing any work, this must pass from the root:
 

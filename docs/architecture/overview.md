@@ -35,7 +35,7 @@ write back and compares `base` against `head`.
 | provider-mock     | `examples/provider-mock` | Deterministic fake HTTP provider                                                       | Contact real services             | F2       |
 | spikes            | `spikes/`                | Disposable experiments                                                                 | Enter the build                   | S1 to S5 |
 
-What exists today: `tools/repo-checks` (comment and sign-off checks), and the empty `examples/` and
+What exists today: `tools/repo-checks` (comment, sign-off and secret file checks), and the empty `examples/` and
 `spikes/` workspace packages.
 
 ## Dependencies between packages

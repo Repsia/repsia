@@ -80,15 +80,15 @@ CLI and MCP output. Captured values are untrusted input for an LLM.
 
 ## Repository and supply chain
 
-| ID   | STRIDE                 | Threat                                                      | Mitigation                                                                                              | Owner | Status   |
-| ---- | ---------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----- | -------- |
-| SC-1 | Spoofing               | Someone publishes packages that pose as Repsia              | Own the npm scope, two-factor authentication, publish from CI with provenance                           | F12   | planned  |
-| SC-2 | Tampering              | A moved tag or a new malicious release changes what CI runs | Actions pinned by SHA, images by digest, committed lockfile, release age delay                          | F0    | in place |
-| SC-3 | Tampering              | Unreviewed changes reach `main`                             | Branch ruleset described in `CONTRIBUTING.md`, applied by a maintainer                                  | F0    | planned  |
-| SC-4 | Repudiation            | The origin of a contribution is unclear                     | Developer Certificate of Origin check                                                                   | F0    | in place |
-| SC-5 | Information disclosure | A secret or key file is committed                           | `.gitignore`, gitleaks on every pull request and push; push protection enabled by a maintainer          | F0    | in place |
-| SC-6 | Denial of service      | Runaway or repeated workflow runs                           | Job timeouts and concurrency groups                                                                     | F0    | in place |
-| SC-7 | Elevation of privilege | A pull request obtains write permissions or secrets         | No `pull_request_target`, `permissions: {}` by default, no persisted credentials, no repository secrets | F0    | in place |
+| ID   | STRIDE                 | Threat                                                      | Mitigation                                                                                                                        | Owner | Status   |
+| ---- | ---------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----- | -------- |
+| SC-1 | Spoofing               | Someone publishes packages that pose as Repsia              | Own the npm scope, two-factor authentication, publish from CI with provenance                                                     | F12   | planned  |
+| SC-2 | Tampering              | A moved tag or a new malicious release changes what CI runs | Actions pinned by SHA, images by digest, committed lockfile, release age delay                                                    | F0    | in place |
+| SC-3 | Tampering              | Unreviewed changes reach `main`                             | Branch ruleset described in `CONTRIBUTING.md`, applied by a maintainer                                                            | F0    | planned  |
+| SC-4 | Repudiation            | The origin of a contribution is unclear                     | Developer Certificate of Origin check                                                                                             | F0    | in place |
+| SC-5 | Information disclosure | A secret or key file is committed                           | `.gitignore`, gitleaks and a history-wide file name check on every pull request and push; push protection enabled by a maintainer | F0    | in place |
+| SC-6 | Denial of service      | Runaway or repeated workflow runs                           | Job timeouts and concurrency groups                                                                                               | F0    | in place |
+| SC-7 | Elevation of privilege | A pull request obtains write permissions or secrets         | No `pull_request_target`, `permissions: {}` by default, no persisted credentials, no repository secrets                           | F0    | in place |
 
 ## Known limits
 

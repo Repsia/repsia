@@ -13,7 +13,12 @@ export interface TemporaryRepository {
 export function createTemporaryRepository(): TemporaryRepository {
   const path = mkdtempSync(join(tmpdir(), "repsia-repo-checks-"));
   const git = (...args: string[]): string =>
-    execFileSync("git", args, { cwd: path, encoding: "utf8", env: isolatedGitEnvironment() });
+    execFileSync("git", args, {
+      cwd: path,
+      encoding: "utf8",
+      env: isolatedGitEnvironment(),
+      stdio: ["ignore", "pipe", "pipe"],
+    });
   git("init", "--quiet", "--initial-branch=main");
   git("config", "user.name", "Synthetic Author");
   git("config", "user.email", "author@example.com");
