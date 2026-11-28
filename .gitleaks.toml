@@ -1,0 +1,18 @@
+title = "Repsia secret scanning rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "committed-environment-file"
+description = "Environment files hold credentials and must never be committed"
+path = '''(^|/)\.env(rc|\.[^/]+)?$'''
+
+[[rules.allowlists]]
+description = "Placeholder-only environment template"
+paths = ['''(^|/)\.env\.example$''']
+
+[[rules]]
+id = "committed-key-file"
+description = "Private key and keystore files must never be committed"
+path = '''(?i)(\.(pem|key|p12|pfx|jks|keystore)$|(^|/)id_(rsa|dsa|ecdsa|ed25519)$)'''
