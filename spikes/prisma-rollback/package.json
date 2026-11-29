@@ -1,0 +1,25 @@
+{
+  "name": "spike-prisma-rollback",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "generate": "prisma generate --no-hints",
+    "start": "prisma generate --no-hints && node src/run.ts",
+    "typecheck": "prisma generate --no-hints && tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.9.1",
+    "@prisma/client": "7.9.1",
+    "@testcontainers/postgresql": "12.2.2",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "prisma": "7.9.1"
+  }
+}

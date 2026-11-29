@@ -24,5 +24,8 @@ trustPolicyExclude:
   - undici-types@6.21.0
 
 overrides:
+  "@prisma/config@7.9.1>deepmerge-ts": 8.0.0
+  "@prisma/config@7.9.1>effect": 3.22.1
   "@prisma/config@7.10.1>effect": 3.22.5
   "archiver-utils@5.0.2>glob": 14.0.6
+  "prisma@7.9.1>mysql2": 3.24.4
