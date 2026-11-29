@@ -14,6 +14,7 @@ export interface RecordMetadata {
   readonly service: ServiceName;
   readonly codeVersion: CodeVersion;
   readonly capturedAt: Timestamp;
+  readonly receivedAt: Timestamp;
   readonly route: Route;
   readonly contentHash: ContentHash;
   readonly payloadKey: string;
@@ -25,7 +26,7 @@ export type InsertOutcome = "inserted" | "duplicate";
 export interface MetadataStore {
   insertRecord(record: RecordMetadata): Promise<InsertOutcome>;
   findRecords(service: ServiceName, filters: SnapshotFilters): Promise<RecordMetadata[]>;
-  deleteRecordsCapturedBefore(instant: Timestamp): Promise<RecordMetadata[]>;
+  deleteRecordsReceivedBefore(instant: Timestamp): Promise<RecordMetadata[]>;
   saveSnapshot(manifest: SnapshotManifest): Promise<void>;
   findSnapshot(snapshotId: Identifier): Promise<SnapshotManifest | undefined>;
 }

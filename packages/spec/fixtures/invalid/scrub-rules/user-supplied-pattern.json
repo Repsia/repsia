@@ -20,6 +20,7 @@
       {
         "id": "redact-email",
         "target": "events.payload",
+        "eventName": "quote.created",
         "selector": {
           "detector": "email"
         },

@@ -37,6 +37,8 @@ paths:
                 $ref: ../schemas/v0/pool-health.schema.json
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/Unavailable"
   /v0/batches:
@@ -44,7 +46,8 @@ paths:
       operationId: ingestBatch
       summary: Submit a batch of scrubbed captures
       description: |
-        A batch that does not match its schema is rejected as a whole. A stored record is never
+        A batch that does not match its schema, or whose body is too large, is rejected as a whole.
+        A record over the record byte limit is reported as `too-large`. A stored record is never
         overwritten: a repeated shadow id is reported as `duplicate`.
       tags: [ingest]
       security:
@@ -79,10 +82,17 @@ paths:
           $ref: "#/components/responses/TooLarge"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v0/snapshots:
     post:
       operationId: createSnapshot
       summary: Freeze the captures that match the filters
+      description: |
+        When more records match than the limit allows, the most recently captured are chosen, ties
+        broken by shadow id.
       tags: [snapshots]
       security:
         - readToken: []
@@ -107,6 +117,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v0/snapshots/{snapshotId}:
     parameters:
       - $ref: "#/components/parameters/SnapshotId"
@@ -131,6 +145,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v0/snapshots/{snapshotId}/download:
     parameters:
       - $ref: "#/components/parameters/SnapshotId"
@@ -159,6 +177,10 @@ paths:
           $ref: "#/components/responses/Expired"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
 components:
   securitySchemes:
     ingestToken:
@@ -218,6 +240,12 @@ components:
             $ref: ../schemas/v0/pool-error.schema.json
     RateLimited:
       description: The caller exceeded its rate limit or quota
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    InternalError:
+      description: The pool failed to handle the request
       content:
         application/json:
           schema:

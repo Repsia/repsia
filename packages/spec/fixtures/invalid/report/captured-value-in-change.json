@@ -12,7 +12,7 @@
       "snapshotId": "snapshot-20261128-quotes-0001",
       "baseCodeVersion": "1f0c3a9b5d7e2c4a6b8d0f1e3c5a7b9d1e3f5a7c",
       "headCodeVersion": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
-      "configHash": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "configHash": "sha256:5c3100296e063665f908736238126d8a13618f2fbe79f08f668b6821b2ede827",
       "toolVersion": "0.0.0",
       "startedAt": "2026-11-28T15:04:05.123Z",
       "finishedAt": "2026-11-28T15:05:00.000Z",
@@ -66,6 +66,7 @@
           }
         ]
       }
-    ]
+    ],
+    "truncated": false
   }
 }

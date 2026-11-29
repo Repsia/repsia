@@ -91,6 +91,7 @@ function reportOf(record: CaptureRecord, results: readonly ReplayResult[]): Repo
     unreliableRequests: [],
     unrecordedCalls: [],
     coverageGaps: [],
+    truncated: false,
   };
 }
 

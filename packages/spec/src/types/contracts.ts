@@ -14,6 +14,7 @@ export type RequestPath = string;
 export type RouteTemplate = string;
 export type Body = JsonBody | TextBody | Base64Body;
 export type HttpUrl = string;
+export type EventName = string;
 export type EntityType = string;
 export type RuleId = string;
 export type ContentHash = string;
@@ -33,8 +34,8 @@ export interface CaptureRecord {
   codeVersion: CodeVersion;
   capturedAt: Timestamp;
   inbound: InboundRequest;
-    outbound: OutboundCall[];
-    events: CapturedEvent[];
+  outbound: OutboundCall[];
+  events: CapturedEvent[];
   result: CaptureResult;
   scrub: ScrubSummary;
   extensions?: Extensions;
@@ -48,10 +49,10 @@ export interface InboundRequest {
   body?: Body;
 }
 export interface QueryParameters {
-    [k: string]: string[];
+  [k: string]: string[];
 }
 export interface HeaderMap {
-    [k: string]: string[];
+  [k: string]: string[];
 }
 export interface JsonBody {
   encoding: "json";
@@ -86,7 +87,7 @@ export interface HttpResponse {
   body?: Body;
 }
 export interface CapturedEvent {
-  name: string;
+  name: EventName;
   payload: JsonValue;
 }
 export interface CaptureResult {
@@ -94,7 +95,7 @@ export interface CaptureResult {
   outcome: Outcome;
 }
 export interface Outcome {
-    entities: OutcomeEntity[];
+  entities: OutcomeEntity[];
 }
 export interface OutcomeEntity {
   type: EntityType;
@@ -103,7 +104,7 @@ export interface OutcomeEntity {
 }
 export interface ScrubSummary {
   rulesetVersion: string;
-    appliedRules: AppliedScrubRule[];
+  appliedRules: AppliedScrubRule[];
 }
 export interface AppliedScrubRule {
   ruleId: RuleId;
@@ -135,55 +136,59 @@ export interface LineRange {
 }
 export interface CoverageGap {
   path: RelativePath;
-    lines: LineRange[];
+  lines: LineRange[];
 }
 export interface SnapshotFilters {
   capturedFrom?: Timestamp;
   capturedUntil?: Timestamp;
-    codeVersions?: CodeVersion[];
-    routes?: Route[];
+  codeVersions?: CodeVersion[];
+  routes?: Route[];
   limit?: number;
 }
 export interface CoverageMap {
   specVersion: SpecVersion;
   codeVersion: CodeVersion;
-    requests: RequestCoverage[];
+  requests: RequestCoverage[];
   extensions?: Extensions;
 }
 export interface RequestCoverage {
   shadowId: Identifier;
-    files: FileCoverage[];
+  files: FileCoverage[];
 }
 export interface FileCoverage {
   path: RelativePath;
-    lines: LineRange[];
+  lines: LineRange[];
 }
 export interface IngestBatch {
-    records: CaptureRecord[];
+  records: CaptureRecord[];
 }
 export interface IngestResult {
   accepted: number;
-    rejected: RejectedRecord[];
+  rejected: RejectedRecord[];
 }
 export interface RejectedRecord {
   index: number;
   shadowId?: Identifier;
-  reason: "duplicate" | "unscrubbed" | "quota-exceeded";
+  reason: "duplicate" | "unscrubbed" | "too-large" | "quota-exceeded";
 }
 export interface NormalizationConfig {
   specVersion: SpecVersion;
-    rules: NormalizationRule[];
+  rules: NormalizationRule[];
   extensions?: Extensions;
 }
 export interface SimpleNormalizationRule {
   id: RuleId;
   target: Target;
+  entityType?: EntityType;
+  eventName?: EventName;
   path: FieldPath;
   action: "ignore" | "mask-uuid" | "mask-timestamp" | "unordered-array";
 }
 export interface RoundingNormalizationRule {
   id: RuleId;
   target: Target;
+  entityType?: EntityType;
+  eventName?: EventName;
   path: FieldPath;
   action: "round-number";
   decimals: number;
@@ -211,7 +216,7 @@ export interface ProjectConfig {
   commands: ServiceCommands;
   healthCheck: HealthCheck;
   portVariable: string;
-    outcomeResolvers: OutcomeResolverRegistration[];
+  outcomeResolvers: OutcomeResolverRegistration[];
   replay: ReplayConfig;
   normalization?: NormalizationConfig;
   scrubRules: ScrubRules;
@@ -223,7 +228,7 @@ export interface ServiceCommands {
   start: Command;
 }
 export interface Command {
-    argv: string[];
+  argv: string[];
   timeoutMs: number;
 }
 export interface HealthCheck {
@@ -242,7 +247,7 @@ export interface ReplayConfig {
 }
 export interface ReplayDatabase {
   urlVariable: string;
-    allowlist: ReplayDatabaseTarget[];
+  allowlist: ReplayDatabaseTarget[];
 }
 export interface ReplayDatabaseTarget {
   host: string;
@@ -253,7 +258,7 @@ export interface ScrubRules {
   specVersion: SpecVersion;
   rulesetVersion: string;
   defaultAction: "keep" | "remove";
-    rules: ScrubRule[];
+  rules: ScrubRule[];
   extensions?: Extensions;
 }
 export interface ScrubRule {
@@ -272,6 +277,8 @@ export interface ScrubRule {
     | "result.response.headers"
     | "result.response.body"
     | "result.outcome.entities";
+  entityType?: EntityType;
+  eventName?: EventName;
   selector: PathSelector | DetectorSelector;
   action: "keep" | "remove" | "redact" | "pseudonymize";
 }
@@ -287,9 +294,9 @@ export interface ReplayResult {
   side: Side;
   response?: HttpResponse;
   outcome: Outcome;
-    events: CapturedEvent[];
-    outbound: OutboundAttempt[];
-    unrecordedOutbound: OutboundAttempt[];
+  events: CapturedEvent[];
+  outbound: OutboundAttempt[];
+  unrecordedOutbound: OutboundAttempt[];
   error?: ReplayError;
   timings: ReplayTimings;
   coverage?: CoverageReference;
@@ -319,10 +326,12 @@ export interface Report {
   verdict: "pass" | "changes-detected" | "inconclusive" | "error";
   service: ServiceName;
   metadata: RunMetadata;
-    endpoints: EndpointChanges[];
-    unreliableRequests: UnreliableRequest[];
-    unrecordedCalls: UnrecordedCall[];
-    coverageGaps: CoverageGap[];
+  endpoints: EndpointChanges[];
+  unreliableRequests: UnreliableRequest[];
+  unrecordedCalls: UnrecordedCall[];
+  coverageGaps: CoverageGap[];
+  truncated: boolean;
+  error?: RunError;
   intent?: Intent;
   extensions?: Extensions;
 }
@@ -346,15 +355,16 @@ export interface EndpointChanges {
   method: Method;
   route: RouteTemplate;
   requestCount: number;
-    changes: FieldChange[];
+  changes: FieldChange[];
 }
 export interface FieldChange {
   target: Target;
   entityType?: EntityType;
+  eventName?: EventName;
   path: FieldPath;
   kind: "added" | "removed" | "changed";
   count: number;
-    exampleShadowIds: Identifier[];
+  exampleShadowIds: Identifier[];
 }
 export interface UnreliableRequest {
   shadowId: Identifier;
@@ -364,8 +374,18 @@ export interface UnrecordedCall {
   method: Method;
   url: HttpUrl;
   count: number;
-    sides: Side[];
-    exampleShadowIds: Identifier[];
+  sides: Side[];
+  exampleShadowIds: Identifier[];
+}
+export interface RunError {
+  code:
+    | "configuration"
+    | "snapshot-unavailable"
+    | "build-failed"
+    | "boot-failed"
+    | "replay-failed"
+    | "internal";
+  message: string;
 }
 export interface Intent {}
 export interface SelectionResult {
@@ -374,8 +394,8 @@ export interface SelectionResult {
   baseCodeVersion: CodeVersion;
   headCodeVersion: CodeVersion;
   strategy: string;
-    selected: SelectedRequest[];
-    gaps: CoverageGap[];
+  selected: SelectedRequest[];
+  gaps: CoverageGap[];
   extensions?: Extensions;
 }
 export interface SelectedRequest {
@@ -388,7 +408,7 @@ export interface SnapshotManifest {
   service: ServiceName;
   createdAt: Timestamp;
   filters: SnapshotFilters;
-    records: SnapshotEntry[];
+  records: SnapshotEntry[];
   extensions?: Extensions;
 }
 export interface SnapshotEntry {

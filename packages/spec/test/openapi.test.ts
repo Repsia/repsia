@@ -8,6 +8,7 @@ type Node = Record<string, unknown>;
 interface Operation {
   readonly name: string;
   readonly security: unknown;
+  readonly responses: object;
 }
 
 const location = new URL("../openapi/pool.v0.yaml", import.meta.url);
@@ -24,6 +25,7 @@ function operations(): Operation[] {
       .map(([method, operation]) => ({
         name: `${method.toUpperCase()} ${path}`,
         security: operation["security"],
+        responses: operation["responses"] as object,
       })),
   );
 }
@@ -74,5 +76,11 @@ describe("pool API", () => {
 
   it("states the batch byte limit", () => {
     expect(readFileSync(location, "utf8")).toContain(String(limits.batchBytes));
+  });
+
+  it("lets every route report an internal failure and unavailability", () => {
+    for (const { name, responses } of operations()) {
+      expect(Object.keys(responses), name).toEqual(expect.arrayContaining(["500", "503"]));
+    }
   });
 });

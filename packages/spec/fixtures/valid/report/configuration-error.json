@@ -20,5 +20,10 @@
   "unreliableRequests": [],
   "unrecordedCalls": [],
   "coverageGaps": [],
-  "intent": {}
+  "truncated": false,
+  "intent": {},
+  "error": {
+    "code": "boot-failed",
+    "message": "The head build did not pass its health check"
+  }
 }

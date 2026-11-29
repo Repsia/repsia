@@ -30,9 +30,12 @@ function checkValid(validator: ConformanceValidator, fixture: ValidFixture): str
 }
 
 function checkInvalid(validator: ConformanceValidator, fixture: InvalidFixture): string[] {
-  const { valid, errors = [] } = validator(fixture.contract, fixture.document);
+  const { valid, errors } = validator(fixture.contract, fixture.document);
   if (valid) {
     return [`${label(fixture)}: accepted an invalid document`];
+  }
+  if (errors === undefined) {
+    return [];
   }
   const { instancePath, keyword } = fixture.expected;
   const found = errors.some(
