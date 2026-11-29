@@ -10,6 +10,8 @@ export default defineConfig(
     "examples/",
     "spikes/",
     "tools/repo-checks/test/fixtures/",
+    "packages/spec/generated/",
+    "packages/spec/src/types/",
   ]),
   js.configs.recommended,
   {

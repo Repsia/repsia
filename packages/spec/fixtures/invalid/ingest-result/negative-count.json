@@ -1,0 +1,16 @@
+{
+  "expected": {
+    "instancePath": "/accepted",
+    "keyword": "minimum"
+  },
+  "document": {
+    "accepted": -1,
+    "rejected": [
+      {
+        "index": 0,
+        "shadowId": "7d3f2c1a-9b8e-4f6a-a1c2-5e4d3b2a1f09",
+        "reason": "duplicate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/pool-health.schema.json",
+  "title": "PoolHealth",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "specVersion"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded"]
+    },
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/snapshot-manifest.schema.json",
+  "title": "SnapshotManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "snapshotId", "service", "createdAt", "filters", "records"],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "snapshotId": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "service": {
+      "$ref": "common.schema.json#/$defs/ServiceName"
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/Timestamp"
+    },
+    "filters": {
+      "$ref": "common.schema.json#/$defs/SnapshotFilters"
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/SnapshotEntry"
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "SnapshotEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shadowId", "contentHash"],
+      "properties": {
+        "shadowId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "contentHash": {
+          "$ref": "common.schema.json#/$defs/ContentHash"
+        }
+      }
+    }
+  }
+}

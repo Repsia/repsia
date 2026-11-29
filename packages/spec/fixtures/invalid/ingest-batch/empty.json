@@ -1,0 +1,9 @@
+{
+  "expected": {
+    "instancePath": "/records",
+    "keyword": "minItems"
+  },
+  "document": {
+    "records": []
+  }
+}

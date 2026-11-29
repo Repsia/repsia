@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/snapshot-request.schema.json",
+  "title": "SnapshotRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service", "filters"],
+  "properties": {
+    "service": {
+      "$ref": "common.schema.json#/$defs/ServiceName"
+    },
+    "filters": {
+      "$ref": "common.schema.json#/$defs/SnapshotFilters"
+    }
+  }
+}

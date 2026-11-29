@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/normalization-config.schema.json",
+  "title": "NormalizationConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "rules"],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/NormalizationRule"
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "SimpleNormalizationRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "path", "action"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/RuleId"
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/Target"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/FieldPath"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["ignore", "mask-uuid", "mask-timestamp", "unordered-array"]
+        }
+      }
+    },
+    "RoundingNormalizationRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "path", "action", "decimals"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/RuleId"
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/Target"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/FieldPath"
+        },
+        "action": {
+          "type": "string",
+          "const": "round-number"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    "NormalizationRule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SimpleNormalizationRule"
+        },
+        {
+          "$ref": "#/$defs/RoundingNormalizationRule"
+        }
+      ]
+    }
+  }
+}

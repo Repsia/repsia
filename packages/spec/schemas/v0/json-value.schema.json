@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/json-value.schema.json",
+  "$ref": "#/$defs/Depth1",
+  "$defs": {
+    "Depth1": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth2"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth2"
+      }
+    },
+    "Depth2": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth3"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth3"
+      }
+    },
+    "Depth3": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth4"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth4"
+      }
+    },
+    "Depth4": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth5"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth5"
+      }
+    },
+    "Depth5": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth6"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth6"
+      }
+    },
+    "Depth6": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth7"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth7"
+      }
+    },
+    "Depth7": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth8"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth8"
+      }
+    },
+    "Depth8": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth9"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth9"
+      }
+    },
+    "Depth9": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth10"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth10"
+      }
+    },
+    "Depth10": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth11"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth11"
+      }
+    },
+    "Depth11": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth12"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth12"
+      }
+    },
+    "Depth12": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth13"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth13"
+      }
+    },
+    "Depth13": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth14"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth14"
+      }
+    },
+    "Depth14": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth15"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth15"
+      }
+    },
+    "Depth15": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth16"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth16"
+      }
+    },
+    "Depth16": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth17"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth17"
+      }
+    },
+    "Depth17": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth18"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth18"
+      }
+    },
+    "Depth18": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth19"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth19"
+      }
+    },
+    "Depth19": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth20"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth20"
+      }
+    },
+    "Depth20": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth21"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth21"
+      }
+    },
+    "Depth21": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth22"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth22"
+      }
+    },
+    "Depth22": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth23"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth23"
+      }
+    },
+    "Depth23": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth24"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth24"
+      }
+    },
+    "Depth24": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth25"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth25"
+      }
+    },
+    "Depth25": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth26"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth26"
+      }
+    },
+    "Depth26": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth27"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth27"
+      }
+    },
+    "Depth27": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth28"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth28"
+      }
+    },
+    "Depth28": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth29"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth29"
+      }
+    },
+    "Depth29": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth30"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth30"
+      }
+    },
+    "Depth30": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth31"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth31"
+      }
+    },
+    "Depth31": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Depth32"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth32"
+      }
+    },
+    "Depth32": {
+      "type": ["null", "boolean", "number", "string", "array", "object"],
+      "maxLength": 262144,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/Scalar"
+      },
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Scalar"
+      }
+    },
+    "Scalar": {
+      "type": ["null", "boolean", "number", "string"],
+      "maxLength": 262144
+    },
+    "JsonObject": {
+      "type": "object",
+      "maxProperties": 1000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Depth2"
+      }
+    }
+  }
+}

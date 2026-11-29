@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/report.schema.json",
+  "title": "Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "runId",
+    "verdict",
+    "service",
+    "metadata",
+    "endpoints",
+    "unreliableRequests",
+    "unrecordedCalls",
+    "coverageGaps"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "runId": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "changes-detected", "inconclusive", "error"]
+    },
+    "service": {
+      "$ref": "common.schema.json#/$defs/ServiceName"
+    },
+    "metadata": {
+      "$ref": "#/$defs/RunMetadata"
+    },
+    "endpoints": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/EndpointChanges"
+      }
+    },
+    "unreliableRequests": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/UnreliableRequest"
+      }
+    },
+    "unrecordedCalls": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/UnrecordedCall"
+      }
+    },
+    "coverageGaps": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/CoverageGap"
+      }
+    },
+    "intent": {
+      "$ref": "#/$defs/Intent"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "RequestCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected", "replayed", "failed", "unreliable"],
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "replayed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "unreliable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "RunMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseCodeVersion",
+        "headCodeVersion",
+        "toolVersion",
+        "startedAt",
+        "finishedAt",
+        "requestCounts"
+      ],
+      "properties": {
+        "snapshotId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "baseCodeVersion": {
+          "$ref": "common.schema.json#/$defs/CodeVersion"
+        },
+        "headCodeVersion": {
+          "$ref": "common.schema.json#/$defs/CodeVersion"
+        },
+        "configHash": {
+          "$ref": "common.schema.json#/$defs/ContentHash"
+        },
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "startedAt": {
+          "$ref": "common.schema.json#/$defs/Timestamp"
+        },
+        "finishedAt": {
+          "$ref": "common.schema.json#/$defs/Timestamp"
+        },
+        "requestCounts": {
+          "$ref": "#/$defs/RequestCounts"
+        }
+      }
+    },
+    "FieldChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "path", "kind", "count", "exampleShadowIds"],
+      "properties": {
+        "target": {
+          "$ref": "common.schema.json#/$defs/Target"
+        },
+        "entityType": {
+          "$ref": "common.schema.json#/$defs/EntityType"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/FieldPath"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["added", "removed", "changed"]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "exampleShadowIds": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "EndpointChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "route", "requestCount", "changes"],
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/Method"
+        },
+        "route": {
+          "$ref": "common.schema.json#/$defs/RouteTemplate"
+        },
+        "requestCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "changes": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/FieldChange"
+          }
+        }
+      }
+    },
+    "UnreliableRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shadowId", "reason"],
+      "properties": {
+        "shadowId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["noisy", "replay-error", "unrecorded-call", "missing-result"]
+        }
+      }
+    },
+    "UnrecordedCall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "url", "count", "sides", "exampleShadowIds"],
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/Method"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/HttpUrl"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sides": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Side"
+          },
+          "minItems": 1
+        },
+        "exampleShadowIds": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "Intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    }
+  }
+}

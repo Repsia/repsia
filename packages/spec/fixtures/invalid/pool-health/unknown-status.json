@@ -1,0 +1,10 @@
+{
+  "expected": {
+    "instancePath": "/status",
+    "keyword": "enum"
+  },
+  "document": {
+    "status": "unknown",
+    "specVersion": "0.1.0"
+  }
+}

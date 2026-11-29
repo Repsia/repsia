@@ -1,0 +1,44 @@
+{
+  "specVersion": "0.1.0",
+  "shadowId": "2b6e9d14-3c7a-4e58-9f0b-8a1d6c4e2b73",
+  "side": "base",
+  "outcome": {
+    "entities": []
+  },
+  "events": [],
+  "outbound": [],
+  "unrecordedOutbound": [
+    {
+      "sequence": 0,
+      "matchKey": {
+        "method": "POST",
+        "url": "https://scoring.synthetic.example/v1/score",
+        "bodyHash": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "ordinal": 0
+      },
+      "method": "POST",
+      "url": "https://scoring.synthetic.example/v1/score",
+      "request": {
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": {
+          "encoding": "json",
+          "byteLength": 43,
+          "value": {
+            "product": "home",
+            "sumInsured": "290000.00"
+          }
+        }
+      }
+    }
+  ],
+  "error": {
+    "code": "unrecorded-call",
+    "message": "An outbound call had no recording"
+  },
+  "timings": {
+    "startedAt": "2026-11-28T15:04:05.123Z",
+    "durationMs": 3
+  }
+}

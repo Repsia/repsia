@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/capture-record.schema.json",
+  "title": "CaptureRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "shadowId",
+    "service",
+    "codeVersion",
+    "capturedAt",
+    "inbound",
+    "outbound",
+    "events",
+    "result",
+    "scrub"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "shadowId": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "service": {
+      "$ref": "common.schema.json#/$defs/ServiceName"
+    },
+    "codeVersion": {
+      "$ref": "common.schema.json#/$defs/CodeVersion"
+    },
+    "capturedAt": {
+      "$ref": "common.schema.json#/$defs/Timestamp"
+    },
+    "inbound": {
+      "$ref": "common.schema.json#/$defs/InboundRequest"
+    },
+    "outbound": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "common.schema.json#/$defs/OutboundCall"
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "common.schema.json#/$defs/CapturedEvent"
+      }
+    },
+    "result": {
+      "$ref": "#/$defs/CaptureResult"
+    },
+    "scrub": {
+      "$ref": "#/$defs/ScrubSummary"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "CaptureResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["response", "outcome"],
+      "properties": {
+        "response": {
+          "$ref": "common.schema.json#/$defs/HttpResponse"
+        },
+        "outcome": {
+          "$ref": "common.schema.json#/$defs/Outcome"
+        }
+      }
+    },
+    "AppliedScrubRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleId", "count"],
+      "properties": {
+        "ruleId": {
+          "$ref": "common.schema.json#/$defs/RuleId"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "ScrubSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesetVersion", "appliedRules"],
+      "properties": {
+        "rulesetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "appliedRules": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/AppliedScrubRule"
+          }
+        }
+      }
+    }
+  }
+}

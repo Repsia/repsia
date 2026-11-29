@@ -1,0 +1,52 @@
+{
+  "name": "@repsia/spec",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Versioned contract between the Repsia SDK, pool, runner, diff and report",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Repsia/repsia.git",
+    "directory": "packages/spec"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./schemas/v0/*": "./schemas/v0/*",
+    "./openapi/pool.v0.yaml": "./openapi/pool.v0.yaml"
+  },
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo",
+    "generated",
+    "schemas",
+    "openapi",
+    "fixtures"
+  ],
+  "scripts": {
+    "generate": "node codegen/generate.ts",
+    "lint:openapi": "env REDOCLY_TELEMETRY=off REDOCLY_SUPPRESS_UPDATE_NOTICE=true redocly lint openapi/pool.v0.yaml --config redocly.yaml",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.83.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "json-schema-to-typescript": "^16.0.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

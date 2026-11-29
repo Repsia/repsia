@@ -1,4 +1,7 @@
 {
   "files": [],
-  "references": [{ "path": "./tools/repo-checks/tsconfig.build.json" }]
+  "references": [
+    { "path": "./packages/spec/tsconfig.build.json" },
+    { "path": "./tools/repo-checks/tsconfig.build.json" }
+  ]
 }
