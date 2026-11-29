@@ -13,8 +13,10 @@
         "unauthorized",
         "forbidden",
         "not-found",
+        "expired",
         "too-large",
         "rate-limited",
+        "unavailable",
         "internal"
       ]
     },
