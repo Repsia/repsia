@@ -243,4 +243,5 @@ established, so treat this behaviour as version dependent.
 - The `prisma` CLI 7.10.x is published without provenance, which the trust policy rejected during
   the spike, so it measured 7.9.1.
   [ADR-0014](../../docs/adr/0014-example-dependency-exceptions.md) later allowed 7.10.1 for the
-  example service. The matrix has to be repeated on the version that `sdk-node` supports.
+  example service. A later run of the spike with Prisma 7.10.1
+  gave the same matrix and limit probes on Node 24.19.0.
