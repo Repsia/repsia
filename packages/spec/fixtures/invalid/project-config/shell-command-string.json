@@ -1,0 +1,92 @@
+{
+  "expected": {
+    "instancePath": "/commands/build",
+    "keyword": "additionalProperties"
+  },
+  "document": {
+    "specVersion": "0.1.0",
+    "service": "quote-service",
+    "commands": {
+      "install": {
+        "argv": ["pnpm", "install", "--frozen-lockfile"],
+        "timeoutMs": 300000
+      },
+      "build": {
+        "shell": "pnpm build",
+        "argv": ["pnpm"],
+        "timeoutMs": 1000
+      },
+      "start": {
+        "argv": ["node", "dist/main.js"],
+        "timeoutMs": 60000
+      }
+    },
+    "healthCheck": {
+      "path": "/health",
+      "intervalMs": 500,
+      "timeoutMs": 60000
+    },
+    "portVariable": "PORT",
+    "outcomeResolvers": [
+      {
+        "method": "POST",
+        "route": "/quotes",
+        "module": "dist/repsia/resolvers.js",
+        "exportName": "resolveQuote"
+      }
+    ],
+    "replay": {
+      "database": {
+        "urlVariable": "DATABASE_URL",
+        "allowlist": [
+          {
+            "host": "localhost",
+            "port": 5432,
+            "database": "quotes_replay"
+          }
+        ]
+      }
+    },
+    "normalization": {
+      "specVersion": "0.1.0",
+      "rules": [
+        {
+          "id": "ignore-date-header",
+          "target": "response.headers",
+          "path": "/date",
+          "action": "ignore"
+        },
+        {
+          "id": "round-premium",
+          "target": "entities",
+          "path": "/*/data/annualPremium",
+          "action": "round-number",
+          "decimals": 2
+        }
+      ]
+    },
+    "scrubRules": {
+      "specVersion": "0.1.0",
+      "rulesetVersion": "2026-11-01",
+      "defaultAction": "keep",
+      "rules": [
+        {
+          "id": "pseudonymize-customer-reference",
+          "target": "inbound.body",
+          "selector": {
+            "path": "/customerReference"
+          },
+          "action": "pseudonymize"
+        },
+        {
+          "id": "redact-email",
+          "target": "events.payload",
+          "selector": {
+            "detector": "email"
+          },
+          "action": "redact"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/ingest-result.schema.json",
+  "title": "IngestResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["accepted", "rejected"],
+  "properties": {
+    "accepted": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "rejected": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/RejectedRecord"
+      }
+    }
+  },
+  "$defs": {
+    "RejectedRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "reason"],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "shadowId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["duplicate", "unscrubbed", "quota-exceeded"]
+        }
+      }
+    }
+  }
+}

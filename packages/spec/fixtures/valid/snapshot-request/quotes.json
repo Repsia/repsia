@@ -1,0 +1,15 @@
+{
+  "service": "quote-service",
+  "filters": {
+    "capturedFrom": "2026-11-01T00:00:00.000Z",
+    "capturedUntil": "2026-11-28T15:04:05.123Z",
+    "codeVersions": ["1f0c3a9b5d7e2c4a6b8d0f1e3c5a7b9d1e3f5a7c"],
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/quotes"
+      }
+    ],
+    "limit": 500
+  }
+}

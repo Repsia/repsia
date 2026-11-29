@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/scrub-rules.schema.json",
+  "title": "ScrubRules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "rulesetVersion", "defaultAction", "rules"],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "rulesetVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "defaultAction": {
+      "type": "string",
+      "enum": ["keep", "remove"]
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/ScrubRule"
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "PathSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "$ref": "common.schema.json#/$defs/FieldPath"
+        }
+      }
+    },
+    "DetectorSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detector"],
+      "properties": {
+        "detector": {
+          "type": "string",
+          "enum": ["email", "phone", "payment-card", "iban", "jwt", "ip-address"]
+        }
+      }
+    },
+    "ScrubRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "selector", "action"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/RuleId"
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "inbound.path",
+            "inbound.query",
+            "inbound.headers",
+            "inbound.body",
+            "outbound.url",
+            "outbound.request.headers",
+            "outbound.request.body",
+            "outbound.response.headers",
+            "outbound.response.body",
+            "events.payload",
+            "result.response.headers",
+            "result.response.body",
+            "result.outcome.entities"
+          ]
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PathSelector"
+            },
+            {
+              "$ref": "#/$defs/DetectorSelector"
+            }
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": ["keep", "remove", "redact", "pseudonymize"]
+        }
+      }
+    }
+  }
+}

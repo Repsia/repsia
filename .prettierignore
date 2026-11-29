@@ -6,3 +6,5 @@ dist
 coverage
 .superpowers
 tools/repo-checks/test/fixtures
+packages/spec/generated
+packages/spec/src/types

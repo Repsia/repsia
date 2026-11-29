@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "codegen",
+    "outDir": ".tsbuild/codegen",
+    "tsBuildInfoFile": ".tsbuild/codegen/tsconfig.codegen.tsbuildinfo",
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["codegen"]
+}

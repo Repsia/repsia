@@ -1,0 +1,24 @@
+{
+  "expected": {
+    "instancePath": "/rules/0/path",
+    "keyword": "pattern"
+  },
+  "document": {
+    "specVersion": "0.1.0",
+    "rules": [
+      {
+        "id": "ignore-date-header",
+        "target": "response.headers",
+        "path": "date",
+        "action": "ignore"
+      },
+      {
+        "id": "round-premium",
+        "target": "entities",
+        "path": "/*/data/annualPremium",
+        "action": "round-number",
+        "decimals": 2
+      }
+    ]
+  }
+}

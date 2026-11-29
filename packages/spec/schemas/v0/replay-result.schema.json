@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/replay-result.schema.json",
+  "title": "ReplayResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "shadowId",
+    "side",
+    "outcome",
+    "events",
+    "outbound",
+    "unrecordedOutbound",
+    "timings"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "shadowId": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "side": {
+      "$ref": "common.schema.json#/$defs/Side"
+    },
+    "response": {
+      "$ref": "common.schema.json#/$defs/HttpResponse"
+    },
+    "outcome": {
+      "$ref": "common.schema.json#/$defs/Outcome"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "common.schema.json#/$defs/CapturedEvent"
+      }
+    },
+    "outbound": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "common.schema.json#/$defs/OutboundAttempt"
+      }
+    },
+    "unrecordedOutbound": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "common.schema.json#/$defs/OutboundAttempt"
+      }
+    },
+    "error": {
+      "$ref": "#/$defs/ReplayError"
+    },
+    "timings": {
+      "$ref": "#/$defs/ReplayTimings"
+    },
+    "coverage": {
+      "$ref": "#/$defs/CoverageReference"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "anyOf": [
+    {
+      "type": "object",
+      "required": ["response"]
+    },
+    {
+      "type": "object",
+      "required": ["error"]
+    }
+  ],
+  "$defs": {
+    "ReplayError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "service-error",
+            "timeout",
+            "guard-failed",
+            "bypass-attempt",
+            "unrecorded-call",
+            "outcome-resolver-failed",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      }
+    },
+    "ReplayTimings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startedAt", "durationMs"],
+      "properties": {
+        "startedAt": {
+          "$ref": "common.schema.json#/$defs/Timestamp"
+        },
+        "durationMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600000
+        }
+      }
+    },
+    "CoverageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference"],
+      "properties": {
+        "reference": {
+          "$ref": "common.schema.json#/$defs/RelativePath"
+        }
+      }
+    }
+  }
+}

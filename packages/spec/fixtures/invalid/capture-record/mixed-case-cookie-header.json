@@ -1,0 +1,123 @@
+{
+  "expected": {
+    "instancePath": "/inbound/headers",
+    "keyword": "propertyNames"
+  },
+  "document": {
+    "specVersion": "0.1.0",
+    "shadowId": "7d3f2c1a-9b8e-4f6a-a1c2-5e4d3b2a1f09",
+    "service": "quote-service",
+    "codeVersion": "1f0c3a9b5d7e2c4a6b8d0f1e3c5a7b9d1e3f5a7c",
+    "capturedAt": "2026-11-28T15:04:05.123Z",
+    "inbound": {
+      "method": "POST",
+      "path": "/quotes",
+      "route": "/quotes",
+      "query": {
+        "channel": ["web"]
+      },
+      "headers": {
+        "content-type": ["application/json"],
+        "CooKie": ["synthetic"]
+      },
+      "body": {
+        "encoding": "json",
+        "byteLength": 122,
+        "value": {
+          "customerReference": "customer-synthetic-0001",
+          "product": "home",
+          "coverage": {
+            "building": "250000.00",
+            "contents": "40000.00"
+          }
+        }
+      }
+    },
+    "outbound": [
+      {
+        "sequence": 0,
+        "method": "POST",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "request": {
+          "headers": {
+            "content-type": ["application/json"]
+          },
+          "body": {
+            "encoding": "json",
+            "byteLength": 43,
+            "value": {
+              "product": "home",
+              "sumInsured": "290000.00"
+            }
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "content-type": ["application/json"]
+          },
+          "body": {
+            "encoding": "json",
+            "byteLength": 72,
+            "value": {
+              "provider": "synthetic-rater",
+              "annualPremium": "412.50",
+              "currency": "EUR"
+            }
+          }
+        },
+        "durationMs": 42.5
+      }
+    ],
+    "events": [
+      {
+        "name": "quote.created",
+        "payload": {
+          "quoteId": "quote-0001"
+        }
+      }
+    ],
+    "result": {
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": {
+          "encoding": "json",
+          "byteLength": 106,
+          "value": {
+            "quoteId": "quote-0001",
+            "annualPremium": "412.50",
+            "currency": "EUR",
+            "validUntil": "2026-12-28T00:00:00.000Z"
+          }
+        }
+      },
+      "outcome": {
+        "entities": [
+          {
+            "type": "Quote",
+            "key": "quote-0001",
+            "data": {
+              "product": "home",
+              "annualPremium": "412.50",
+              "currency": "EUR",
+              "status": "offered"
+            }
+          }
+        ]
+      }
+    },
+    "scrub": {
+      "rulesetVersion": "2026-11-01",
+      "appliedRules": [
+        {
+          "ruleId": "pseudonymize-customer-reference",
+          "count": 1
+        }
+      ]
+    },
+    "extensions": {}
+  }
+}

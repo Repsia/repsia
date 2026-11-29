@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/ingest-batch.schema.json",
+  "title": "IngestBatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["records"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "capture-record.schema.json"
+      },
+      "minItems": 1
+    }
+  }
+}

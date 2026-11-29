@@ -1,0 +1,4 @@
+{
+  "code": "forbidden",
+  "message": "The token lacks the required scope"
+}

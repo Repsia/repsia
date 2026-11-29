@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "./tools/repo-checks" }]
+  "references": [{ "path": "./packages/spec" }, { "path": "./tools/repo-checks" }]
 }

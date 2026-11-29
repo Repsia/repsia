@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/project-config.schema.json",
+  "title": "ProjectConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "service",
+    "commands",
+    "healthCheck",
+    "portVariable",
+    "outcomeResolvers",
+    "replay",
+    "scrubRules"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "service": {
+      "$ref": "common.schema.json#/$defs/ServiceName"
+    },
+    "commands": {
+      "$ref": "#/$defs/ServiceCommands"
+    },
+    "healthCheck": {
+      "$ref": "#/$defs/HealthCheck"
+    },
+    "portVariable": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Z_][A-Z0-9_]*$"
+    },
+    "outcomeResolvers": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/OutcomeResolverRegistration"
+      }
+    },
+    "replay": {
+      "$ref": "#/$defs/ReplayConfig"
+    },
+    "normalization": {
+      "$ref": "normalization-config.schema.json"
+    },
+    "scrubRules": {
+      "$ref": "scrub-rules.schema.json"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "Command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "timeoutMs"],
+      "properties": {
+        "argv": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        }
+      }
+    },
+    "ServiceCommands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["install", "build", "start"],
+      "properties": {
+        "install": {
+          "$ref": "#/$defs/Command"
+        },
+        "build": {
+          "$ref": "#/$defs/Command"
+        },
+        "start": {
+          "$ref": "#/$defs/Command"
+        }
+      }
+    },
+    "HealthCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "intervalMs", "timeoutMs"],
+      "properties": {
+        "path": {
+          "$ref": "common.schema.json#/$defs/RequestPath"
+        },
+        "intervalMs": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 60000
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        }
+      }
+    },
+    "OutcomeResolverRegistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "route", "module", "exportName"],
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/Method"
+        },
+        "route": {
+          "$ref": "common.schema.json#/$defs/RouteTemplate"
+        },
+        "module": {
+          "$ref": "common.schema.json#/$defs/RelativePath"
+        },
+        "exportName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+        }
+      }
+    },
+    "ReplayDatabaseTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port", "database"],
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        }
+      }
+    },
+    "ReplayDatabase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["urlVariable", "allowlist"],
+      "properties": {
+        "urlVariable": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Z_][A-Z0-9_]*$"
+        },
+        "allowlist": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/ReplayDatabaseTarget"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "ReplayConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["database"],
+      "properties": {
+        "database": {
+          "$ref": "#/$defs/ReplayDatabase"
+        }
+      }
+    }
+  }
+}

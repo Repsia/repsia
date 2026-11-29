@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/selection-result.schema.json",
+  "title": "SelectionResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "snapshotId",
+    "baseCodeVersion",
+    "headCodeVersion",
+    "strategy",
+    "selected",
+    "gaps"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "snapshotId": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "baseCodeVersion": {
+      "$ref": "common.schema.json#/$defs/CodeVersion"
+    },
+    "headCodeVersion": {
+      "$ref": "common.schema.json#/$defs/CodeVersion"
+    },
+    "strategy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "selected": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/SelectedRequest"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/CoverageGap"
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "SelectedRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shadowId", "reason"],
+      "properties": {
+        "shadowId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["changed-lines", "control", "all"]
+        }
+      }
+    }
+  }
+}

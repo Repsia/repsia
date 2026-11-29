@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Repsia/repsia/schemas/v0/coverage-map.schema.json",
+  "title": "CoverageMap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "codeVersion", "requests"],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/SpecVersion"
+    },
+    "codeVersion": {
+      "$ref": "common.schema.json#/$defs/CodeVersion"
+    },
+    "requests": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/RequestCoverage"
+      }
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "FileCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "lines"],
+      "properties": {
+        "path": {
+          "$ref": "common.schema.json#/$defs/RelativePath"
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "common.schema.json#/$defs/LineRange"
+          }
+        }
+      }
+    },
+    "RequestCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shadowId", "files"],
+      "properties": {
+        "shadowId": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "files": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/FileCoverage"
+          }
+        }
+      }
+    }
+  }
+}
