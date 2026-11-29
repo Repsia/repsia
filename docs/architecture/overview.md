@@ -1,8 +1,9 @@
 # Architecture overview
 
-> **Status.** Phase F0 delivered the repository foundations and phase F1 the
-> [contract specification](../spec/overview.md). Flows and runtime packages described here are still
-> the planned design. The spikes may change it, and each change updates this document.
+> **Status.** Phase F0 delivered the repository foundations, phase F1 the
+> [contract specification](../spec/overview.md) and phase F2 the example applications. Flows and
+> runtime packages described here are still the planned design. The spikes may change it, and each
+> change updates this document.
 
 ## What Repsia does
 
@@ -36,7 +37,7 @@ write back and compares `base` against `head`.
 | spikes            | `spikes/`                | Disposable experiments                                                                 | Enter the build                   | S1 to S5 |
 
 What exists today: `packages/spec`, `tools/repo-checks` (comment, sign-off and secret file checks),
-and the empty `examples/` and `spikes/` workspace packages.
+`examples/quote-service`, `examples/provider-mock` and the empty `spikes/` workspace package.
 
 ## Dependencies between packages
 

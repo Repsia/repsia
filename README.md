@@ -6,8 +6,9 @@ Repsia lets a coding agent or a developer replay a pool of sampled, PII-scrubbed
 against the `base` and `head` builds of a Node service, with no real side effects, and compare what
 each build would have persisted. The result is a verdict delivered through a CLI and an MCP server.
 
-> **Status: contract only.** The [contract specification](docs/spec/overview.md) exists. Nothing
-> else described below is implemented, and nothing is published yet.
+> **Status: contract and example application.** The [contract specification](docs/spec/overview.md)
+> exists, and the [example quote-service](examples/quote-service/README.md) is the application Repsia
+> will be demonstrated on. Nothing else described below is implemented, and nothing is published yet.
 
 ## How it is meant to work
 
@@ -22,7 +23,7 @@ Security is the main feature, because the tool moves production data. See the
 
 ## Develop
 
-Requires Node 26 for development (22.18 or newer is supported) and the pnpm version pinned in
+Requires Node 26 for development (22.22 or newer works) and the pnpm version pinned in
 `package.json`.
 
 ```sh
