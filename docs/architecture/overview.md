@@ -37,7 +37,7 @@ write back and compares `base` against `head`.
 | spikes            | `spikes/`                | Disposable experiments                                                                 | Enter the build                   | S1 to S5 |
 
 What exists today: `packages/spec`, `tools/repo-checks` (comment, sign-off and secret file checks),
-`examples/quote-service`, `examples/provider-mock` and the empty `spikes/` workspace package.
+`examples/quote-service`, `examples/provider-mock` and `spikes/prisma-rollback`.
 
 ## Dependencies between packages
 
@@ -140,5 +140,6 @@ To record in their phase:
 
 ## Open questions
 
-Per-request rollback (S1), outbound interception (S2), coverage attribution (S3), production overhead
-(S4) and noise (S5) are unproven. See [assumptions](../plan/assumptions.md).
+Outbound interception (S2), coverage attribution (S3), production overhead (S4) and noise (S5) are
+unproven. Spike S1 answered per-request rollback with limits, recorded in
+[ADR-0015](../adr/0015-per-request-rollback.md). See [assumptions](../plan/assumptions.md).
