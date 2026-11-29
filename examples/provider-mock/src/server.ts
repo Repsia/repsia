@@ -4,11 +4,6 @@ import { InvalidRequestError } from "./request-fields.ts";
 
 const maximumBodyBytes = 64 * 1024;
 
-const rateRoutes = new Map<string, (seed: string, body: unknown) => unknown>([
-  ["POST /shipping-rates", quoteShippingRates],
-  ["POST /insurance-quotes", quoteInsurance],
-]);
-
 interface Reply {
   readonly status: number;
   readonly body: unknown;
@@ -30,15 +25,24 @@ export function createProviderServer(options: { readonly seed: string }): Server
 }
 
 async function answer(seed: string, request: IncomingMessage): Promise<Reply> {
-  const route = `${request.method ?? ""} ${request.url ?? ""}`;
-  if (route === "GET /health") {
-    return { status: 200, body: { status: "ok" } };
+  switch (`${request.method ?? ""} ${request.url ?? ""}`) {
+    case "GET /health":
+      return succeed({ status: "ok" });
+    case "POST /shipping-rates":
+      return succeed(quoteShippingRates(seed, await readJson(request)));
+    case "POST /insurance-quotes":
+      return succeed(quoteInsurance(seed, await readJson(request)));
+    default:
+      return { status: 404, body: { error: "not found" } };
   }
-  const quote = rateRoutes.get(route);
-  if (quote === undefined) {
-    return { status: 404, body: { error: "not found" } };
-  }
-  return { status: 200, body: quote(seed, parseJson(await readBody(request))) };
+}
+
+function succeed(body: unknown): Reply {
+  return { status: 200, body };
+}
+
+async function readJson(request: IncomingMessage): Promise<unknown> {
+  return parseJson(await readBody(request));
 }
 
 async function readBody(request: IncomingMessage): Promise<string> {
