@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .tsbuild/
+examples/quote-service/src/generated/
+traffic-out/
 coverage/
 *.tsbuildinfo
 *.log
