@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".tsbuild/test",
+    "tsBuildInfoFile": ".tsbuild/test/tsconfig.test.tsbuildinfo",
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["test", "prisma.config.ts", "vitest.config.ts", "vitest.e2e.config.ts"],
+  "references": [
+    { "path": "./tsconfig.build.json" },
+    { "path": "../provider-mock/tsconfig.build.json" }
+  ]
+}

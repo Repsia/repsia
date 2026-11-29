@@ -12,5 +12,17 @@ trustPolicy: no-downgrade
 blockExoticSubdeps: true
 strictDepBuilds: true
 
+allowBuilds:
+  "@prisma/engines": true
+  cpu-features: false
+  prisma: true
+  protobufjs: false
+  ssh2: false
+
 trustPolicyExclude:
+  - prisma@7.10.1
   - undici-types@6.21.0
+
+overrides:
+  "@prisma/config@7.10.1>effect": 3.22.5
+  "archiver-utils@5.0.2>glob": 14.0.6

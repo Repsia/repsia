@@ -1,0 +1,40 @@
+{
+  "name": "@repsia/quote-service",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "prisma generate && tsc --build tsconfig.build.json",
+    "db:reset": "node src/seed/require-local-database.ts && prisma migrate reset --force && prisma generate && node src/seed/seed-command.ts",
+    "e2e": "pnpm build && vitest run --config vitest.e2e.config.ts",
+    "generate": "prisma generate",
+    "start": "node --enable-source-maps dist/main.js",
+    "test": "prisma generate && tsc --build tsconfig.build.json && vitest run",
+    "traffic": "node src/traffic/cli.ts",
+    "typecheck": "prisma generate && tsc --build tsconfig.json"
+  },
+  "dependencies": {
+    "@nestjs/common": "~12.6.0",
+    "@nestjs/core": "~12.6.0",
+    "@nestjs/platform-express": "~12.6.0",
+    "@prisma/adapter-pg": "~7.10.1",
+    "@prisma/client": "~7.10.1",
+    "axios": "^1.21.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@repsia/provider-mock": "workspace:*",
+    "@testcontainers/postgresql": "^12.2.0",
+    "@types/node": "^22.20.7",
+    "prisma": "~7.10.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}
