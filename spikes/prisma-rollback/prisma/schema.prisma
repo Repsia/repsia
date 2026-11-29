@@ -1,0 +1,50 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../.tsbuild/prisma-client"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Customer {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  orders Order[]
+
+  @@map("customers")
+}
+
+model Order {
+  id         Int          @id @default(autoincrement())
+  reference  String       @unique
+  status     String
+  customerId Int          @map("customer_id")
+  customer   Customer     @relation(fields: [customerId], references: [id])
+  lines      OrderLine[]
+  auditTrail AuditEntry[]
+
+  @@map("orders")
+}
+
+model OrderLine {
+  id       Int    @id @default(autoincrement())
+  orderId  Int    @map("order_id")
+  sku      String
+  quantity Int
+  order    Order  @relation(fields: [orderId], references: [id])
+
+  @@map("order_lines")
+}
+
+model AuditEntry {
+  id      Int    @id @default(autoincrement())
+  orderId Int    @map("order_id")
+  action  String
+  order   Order  @relation(fields: [orderId], references: [id])
+
+  @@map("audit_entries")
+}
