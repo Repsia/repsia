@@ -1,0 +1,47 @@
+name: repsia-quote-service
+
+x-credentials-notice: Throwaway local containers only. These credentials are not secrets.
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: quote_service
+      POSTGRES_USER: quote_service
+      POSTGRES_PASSWORD: local-only-password
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quote_service", "-d", "quote_service"]
+      interval: 1s
+      timeout: 5s
+      retries: 30
+
+  provider-mock:
+    image: node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    working_dir: /app
+    command: ["node", "src/main.ts"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4010"
+      PROVIDER_MOCK_SEED: "1"
+    volumes:
+      - ../provider-mock/package.json:/app/package.json:ro
+      - ../provider-mock/src:/app/src:ro
+    ports:
+      - "127.0.0.1:4010:4010"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:4010/health").then((answer) => process.exit(answer.ok ? 0 : 1))'
+      interval: 1s
+      timeout: 5s
+      retries: 30
