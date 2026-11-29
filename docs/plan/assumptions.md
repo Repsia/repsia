@@ -15,8 +15,8 @@ Each assumption names the phase that confirms or replaces it. Last updated on 20
 | A9  | Non-determinism between two identical runs can be filtered well enough to give a useful verdict                    | Unproven                         | S5          |
 | A10 | Users can provide a replay database whose drift from production leaves most requests comparable                    | Unproven                         | F10         |
 | A11 | The v0 is validated against `examples/quote-service` before any real service                                       | Default                          | F12         |
-| A12 | Events are captured at an explicit SDK seam; real queues are outside the v0                                        | Default                          | F1, F6      |
-| A13 | The user declares which entities to compare through an outcome resolver per route                                  | Default                          | F1          |
+| A12 | Events are captured at an explicit SDK seam; real queues are outside the v0                                        | Default, contract `EventSink`    | F6          |
+| A13 | The user declares which entities to compare through an outcome resolver per route                                  | Decided, ADR-0008                | F3, F6      |
 | A14 | A single maintainer reviews and merges; stricter review rules start with a second one                              | Current fact                     | F12         |
 
 ## Phase map

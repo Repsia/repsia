@@ -6,7 +6,8 @@ Repsia lets a coding agent or a developer replay a pool of sampled, PII-scrubbed
 against the `base` and `head` builds of a Node service, with no real side effects, and compare what
 each build would have persisted. The result is a verdict delivered through a CLI and an MCP server.
 
-> **Status: foundations only.** Nothing described below is implemented or published yet.
+> **Status: contract only.** The [contract specification](docs/spec/overview.md) exists. Nothing
+> else described below is implemented, and nothing is published yet.
 
 ## How it is meant to work
 
