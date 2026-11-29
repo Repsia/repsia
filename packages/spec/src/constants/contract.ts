@@ -22,3 +22,7 @@ export const limits = {
   snapshotRecords: 10_000,
   exampleShadowIds: 5,
 } as const;
+
+export const tokenScopes = ["ingest", "read"] as const;
+
+export type TokenScope = (typeof tokenScopes)[number];

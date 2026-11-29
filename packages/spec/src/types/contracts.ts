@@ -194,8 +194,10 @@ export interface PoolError {
     | "unauthorized"
     | "forbidden"
     | "not-found"
+    | "expired"
     | "too-large"
     | "rate-limited"
+    | "unavailable"
     | "internal";
   message: string;
 }

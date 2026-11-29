@@ -1,0 +1,230 @@
+openapi: 3.1.0
+info:
+  title: Repsia pool API
+  version: 0.1.0
+  summary: Ingest of scrubbed captures and immutable snapshots of them
+  description: |
+    Served over TLS only. Tokens are bearer tokens with exactly one scope: an `ingest` token can
+    only submit captures and a `read` token can only create and read snapshots. A request body is
+    limited to 33554432 bytes after decompression, and each record to 8388608 bytes of canonical
+    JSON. Errors and access logs never contain captured values.
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+  - url: /
+tags:
+  - name: health
+    description: Liveness of the pool
+  - name: ingest
+    description: Submission of captures
+  - name: snapshots
+    description: Immutable sets of captures
+security: []
+paths:
+  /v0/health:
+    get:
+      operationId: checkHealth
+      summary: Report whether the pool can serve requests
+      tags: [health]
+      security: []
+      responses:
+        "200":
+          description: The pool answers
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/v0/pool-health.schema.json
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v0/batches:
+    post:
+      operationId: ingestBatch
+      summary: Submit a batch of scrubbed captures
+      description: |
+        A batch that does not match its schema is rejected as a whole. A stored record is never
+        overwritten: a repeated shadow id is reported as `duplicate`.
+      tags: [ingest]
+      security:
+        - ingestToken: []
+      parameters:
+        - name: content-encoding
+          in: header
+          required: false
+          schema:
+            type: string
+            enum: [gzip, identity]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/v0/ingest-batch.schema.json
+      responses:
+        "200":
+          description: The outcome of every record
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/v0/ingest-result.schema.json
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /v0/snapshots:
+    post:
+      operationId: createSnapshot
+      summary: Freeze the captures that match the filters
+      tags: [snapshots]
+      security:
+        - readToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/v0/snapshot-request.schema.json
+      responses:
+        "201":
+          description: The immutable manifest of the new snapshot
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/v0/snapshot-manifest.schema.json
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /v0/snapshots/{snapshotId}:
+    parameters:
+      - $ref: "#/components/parameters/SnapshotId"
+    get:
+      operationId: getSnapshot
+      summary: Read the manifest of a snapshot
+      tags: [snapshots]
+      security:
+        - readToken: []
+      responses:
+        "200":
+          description: The manifest
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/v0/snapshot-manifest.schema.json
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /v0/snapshots/{snapshotId}/download:
+    parameters:
+      - $ref: "#/components/parameters/SnapshotId"
+    get:
+      operationId: downloadSnapshot
+      summary: Stream the records of a snapshot
+      tags: [snapshots]
+      security:
+        - readToken: []
+      responses:
+        "200":
+          description: |
+            Newline-delimited JSON. Each line is one capture record, in the order of the manifest.
+            Clients verify every record against its content hash in the manifest.
+          content:
+            application/x-ndjson:
+              schema:
+                $ref: ../schemas/v0/capture-record.schema.json
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "410":
+          $ref: "#/components/responses/Expired"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+components:
+  securitySchemes:
+    ingestToken:
+      type: http
+      scheme: bearer
+      description: Token with the `ingest` scope
+    readToken:
+      type: http
+      scheme: bearer
+      description: Token with the `read` scope
+  parameters:
+    SnapshotId:
+      name: snapshotId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+        pattern: "^[a-z0-9][a-z0-9-]{15,63}$"
+  responses:
+    InvalidRequest:
+      description: The request does not match the contract
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    Unauthorized:
+      description: The token is missing, unknown or revoked
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    Forbidden:
+      description: The token does not hold the scope of this route
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    NotFound:
+      description: There is no such snapshot
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    Expired:
+      description: Records of the snapshot passed their time to live and were deleted
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    TooLarge:
+      description: The body or a record exceeds its limit
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    RateLimited:
+      description: The caller exceeded its rate limit or quota
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
+    Unavailable:
+      description: The pool cannot serve requests
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/v0/pool-error.schema.json
