@@ -1,0 +1,126 @@
+[
+  {
+    "name": "normalizes the URL",
+    "calls": [
+      {
+        "method": "GET",
+        "url": "HTTPS://Rating.Synthetic.Example:443/v1/./drafts/../premiums?b=2&a=%c3%a9&b=1&&#fragment"
+      }
+    ],
+    "keys": [
+      {
+        "method": "GET",
+        "url": "https://rating.synthetic.example/v1/premiums?a=%C3%A9&b=2&b=1",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ordinal": 0
+      }
+    ]
+  },
+  {
+    "name": "drops an empty query and keeps a non default port",
+    "calls": [
+      {
+        "method": "GET",
+        "url": "http://rating.synthetic.example:8080?"
+      }
+    ],
+    "keys": [
+      {
+        "method": "GET",
+        "url": "http://rating.synthetic.example:8080/",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ordinal": 0
+      }
+    ]
+  },
+  {
+    "name": "counts repeated calls separately for each key",
+    "calls": [
+      {
+        "method": "POST",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "body": {
+          "encoding": "json",
+          "byteLength": 17,
+          "value": {
+            "b": "2",
+            "a": "1"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "url": "https://rating.synthetic.example/v1/premiums"
+      },
+      {
+        "method": "POST",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "body": {
+          "encoding": "json",
+          "byteLength": 17,
+          "value": {
+            "a": "1",
+            "b": "2"
+          }
+        }
+      }
+    ],
+    "keys": [
+      {
+        "method": "POST",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "bodyHash": "21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d92112",
+        "ordinal": 0
+      },
+      {
+        "method": "GET",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ordinal": 0
+      },
+      {
+        "method": "POST",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "bodyHash": "21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d92112",
+        "ordinal": 1
+      }
+    ]
+  },
+  {
+    "name": "hashes text and binary bodies as bytes",
+    "calls": [
+      {
+        "method": "PUT",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "body": {
+          "encoding": "text",
+          "byteLength": 5,
+          "value": "caf\u00e9"
+        }
+      },
+      {
+        "method": "PUT",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "body": {
+          "encoding": "base64",
+          "byteLength": 4,
+          "value": "AAECAw=="
+        }
+      }
+    ],
+    "keys": [
+      {
+        "method": "PUT",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "bodyHash": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+        "ordinal": 0
+      },
+      {
+        "method": "PUT",
+        "url": "https://rating.synthetic.example/v1/premiums",
+        "bodyHash": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "ordinal": 0
+      }
+    ]
+  }
+]

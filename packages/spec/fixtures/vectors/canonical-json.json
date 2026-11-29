@@ -1,0 +1,32 @@
+[
+  {
+    "name": "sorts object members",
+    "json": "{\"b\": 2, \"a\": 1, \"B\": 0, \"aa\": 3}",
+    "canonical": "{\"B\":0,\"a\":1,\"aa\":3,\"b\":2}"
+  },
+  {
+    "name": "sorts members by UTF-16 code units",
+    "json": "{\"\\uffff\": 1, \"\\ud83d\\ude00\": 2}",
+    "canonical": "{\"\ud83d\ude00\":2,\"\uffff\":1}"
+  },
+  {
+    "name": "keeps array order",
+    "json": "[3, 1, {\"z\": null, \"y\": [true, false]}]",
+    "canonical": "[3,1,{\"y\":[true,false],\"z\":null}]"
+  },
+  {
+    "name": "shortens numbers",
+    "json": "[1.0, -0, 4.50, 1E3, 2e-3, 1e21, 1e-7]",
+    "canonical": "[1,0,4.5,1000,0.002,1e+21,1e-7]"
+  },
+  {
+    "name": "escapes only what JSON requires",
+    "json": "\"caf\\u00e9 \\u0007 \\n \\\" \\\\ \\/\"",
+    "canonical": "\"caf\u00e9 \\u0007 \\n \\\" \\\\ /\""
+  },
+  {
+    "name": "keeps decimals and instants as the strings they are",
+    "json": "{\"validUntil\": \"2026-12-28T00:00:00.000Z\", \"premium\": \"412.50\"}",
+    "canonical": "{\"premium\":\"412.50\",\"validUntil\":\"2026-12-28T00:00:00.000Z\"}"
+  }
+]
