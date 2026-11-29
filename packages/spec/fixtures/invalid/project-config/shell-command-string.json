@@ -59,7 +59,8 @@
         {
           "id": "round-premium",
           "target": "entities",
-          "path": "/*/data/annualPremium",
+          "entityType": "Quote",
+          "path": "/data/annualPremium",
           "action": "round-number",
           "decimals": 2
         }
@@ -81,6 +82,7 @@
         {
           "id": "redact-email",
           "target": "events.payload",
+          "eventName": "quote.created",
           "selector": {
             "detector": "email"
           },

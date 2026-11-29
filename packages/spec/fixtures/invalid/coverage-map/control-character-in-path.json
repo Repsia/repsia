@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "instancePath": "/requests/0/files/0/path",
+    "keyword": "pattern"
+  },
+  "document": {
+    "specVersion": "0.1.0",
+    "codeVersion": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+    "requests": [
+      {
+        "shadowId": "7d3f2c1a-9b8e-4f6a-a1c2-5e4d3b2a1f09",
+        "files": [
+          {
+            "path": "src/a\u0000b.ts",
+            "lines": [
+              {
+                "start": 1,
+                "end": 40
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

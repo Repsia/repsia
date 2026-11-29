@@ -32,6 +32,12 @@
         "target": {
           "$ref": "common.schema.json#/$defs/Target"
         },
+        "entityType": {
+          "$ref": "common.schema.json#/$defs/EntityType"
+        },
+        "eventName": {
+          "$ref": "common.schema.json#/$defs/EventName"
+        },
         "path": {
           "$ref": "common.schema.json#/$defs/FieldPath"
         },
@@ -51,6 +57,12 @@
         },
         "target": {
           "$ref": "common.schema.json#/$defs/Target"
+        },
+        "entityType": {
+          "$ref": "common.schema.json#/$defs/EntityType"
+        },
+        "eventName": {
+          "$ref": "common.schema.json#/$defs/EventName"
         },
         "path": {
           "$ref": "common.schema.json#/$defs/FieldPath"

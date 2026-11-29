@@ -35,7 +35,7 @@
         },
         "reason": {
           "type": "string",
-          "enum": ["duplicate", "unscrubbed", "quota-exceeded"]
+          "enum": ["duplicate", "unscrubbed", "too-large", "quota-exceeded"]
         }
       }
     }

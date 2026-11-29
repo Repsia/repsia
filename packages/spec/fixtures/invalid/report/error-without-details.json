@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "instancePath": "",
+    "keyword": "required"
+  },
+  "document": {
+    "specVersion": "0.1.0",
+    "runId": "run-20261128-quotes-0002",
+    "verdict": "error",
+    "service": "quote-service",
+    "metadata": {
+      "baseCodeVersion": "1f0c3a9b5d7e2c4a6b8d0f1e3c5a7b9d1e3f5a7c",
+      "headCodeVersion": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+      "toolVersion": "0.0.0",
+      "startedAt": "2026-11-28T15:04:05.123Z",
+      "finishedAt": "2026-11-28T15:04:05.123Z",
+      "requestCounts": {
+        "selected": 0,
+        "replayed": 0,
+        "failed": 0,
+        "unreliable": 0
+      }
+    },
+    "endpoints": [],
+    "unreliableRequests": [],
+    "unrecordedCalls": [],
+    "coverageGaps": [],
+    "truncated": false,
+    "intent": {}
+  }
+}

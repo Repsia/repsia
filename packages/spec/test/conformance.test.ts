@@ -26,4 +26,10 @@ describe("conformance kit", () => {
 
     expect(failures).toHaveLength(loadValidFixtures().length + loadInvalidFixtures().length);
   });
+
+  it("accepts a rejection from a validator that reports no error paths", () => {
+    const failures = findConformanceFailures(() => ({ valid: false }));
+
+    expect(failures).toHaveLength(loadValidFixtures().length);
+  });
 });

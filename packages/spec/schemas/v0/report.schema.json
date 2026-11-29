@@ -13,7 +13,8 @@
     "endpoints",
     "unreliableRequests",
     "unrecordedCalls",
-    "coverageGaps"
+    "coverageGaps",
+    "truncated"
   ],
   "properties": {
     "specVersion": {
@@ -60,6 +61,12 @@
         "$ref": "common.schema.json#/$defs/CoverageGap"
       }
     },
+    "truncated": {
+      "type": "boolean"
+    },
+    "error": {
+      "$ref": "#/$defs/RunError"
+    },
     "intent": {
       "$ref": "#/$defs/Intent"
     },
@@ -67,6 +74,53 @@
       "$ref": "common.schema.json#/$defs/Extensions"
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["verdict"],
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "required": ["error"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["verdict"],
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "changes": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "RequestCounts": {
       "type": "object",
@@ -145,6 +199,9 @@
         },
         "entityType": {
           "$ref": "common.schema.json#/$defs/EntityType"
+        },
+        "eventName": {
+          "$ref": "common.schema.json#/$defs/EventName"
         },
         "path": {
           "$ref": "common.schema.json#/$defs/FieldPath"
@@ -238,6 +295,29 @@
             "$ref": "common.schema.json#/$defs/Identifier"
           },
           "minItems": 1
+        }
+      }
+    },
+    "RunError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "configuration",
+            "snapshot-unavailable",
+            "build-failed",
+            "boot-failed",
+            "replay-failed",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
         }
       }
     },

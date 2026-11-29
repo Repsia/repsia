@@ -77,6 +77,12 @@
             "result.outcome.entities"
           ]
         },
+        "entityType": {
+          "$ref": "common.schema.json#/$defs/EntityType"
+        },
+        "eventName": {
+          "$ref": "common.schema.json#/$defs/EventName"
+        },
         "selector": {
           "anyOf": [
             {

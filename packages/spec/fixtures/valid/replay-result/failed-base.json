@@ -13,7 +13,7 @@
       "matchKey": {
         "method": "POST",
         "url": "https://scoring.synthetic.example/v1/score",
-        "bodyHash": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "bodyHash": "3d68d5e9248c351922ee3c97f4a2c272b8e17db3ada5175b6504a34f56941b58",
         "ordinal": 0
       },
       "method": "POST",

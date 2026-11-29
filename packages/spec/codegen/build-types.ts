@@ -25,7 +25,7 @@ export async function buildTypes(documents: readonly SchemaDocument[]): Promise<
 
 function withoutBundleArtifacts(declarations: string): string {
   return declarations
-    .replaceAll(/\/\*\*[\s\S]*?\*\/\n/g, "")
+    .replaceAll(/[ \t]*\/\*\*[\s\S]*?\*\/\n/g, "")
     .replace("export interface ContractBundle {}\n", "");
 }
 
@@ -63,7 +63,7 @@ function toTypeSchema(node: unknown, titles: ReadonlyMap<string, unknown>): unkn
   }
   return Object.fromEntries(
     Object.entries(node)
-      .filter(([keyword, value]) => !(keyword === "anyOf" && onlyRequiresProperties(value)))
+      .filter(([keyword, value]) => !constrainsOnlyAtRuntime(keyword, value))
       .map(([keyword, value]) => [keyword, toTypeSchema(value, titles)]),
   );
 }
@@ -77,10 +77,16 @@ function toTypeReference(reference: string, titles: ReadonlyMap<string, unknown>
   return { $ref: `#/$defs/${name}` };
 }
 
-function onlyRequiresProperties(alternatives: unknown): boolean {
-  return (
-    Array.isArray(alternatives) &&
-    alternatives.every((alternative) => Object.hasOwn(alternative as SchemaObject, "required")) &&
-    alternatives.every((alternative) => !Object.hasOwn(alternative as SchemaObject, "properties"))
-  );
+function constrainsOnlyAtRuntime(keyword: string, value: unknown): boolean {
+  if (keyword === "anyOf") {
+    return everyAlternative(value, (entry) => "required" in entry && !("properties" in entry));
+  }
+  return keyword === "allOf" && everyAlternative(value, (entry) => "if" in entry);
+}
+
+function everyAlternative(
+  alternatives: unknown,
+  matches: (alternative: SchemaObject) => boolean,
+): boolean {
+  return Array.isArray(alternatives) && (alternatives as SchemaObject[]).every(matches);
 }
