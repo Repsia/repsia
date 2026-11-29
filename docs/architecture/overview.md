@@ -1,8 +1,8 @@
 # Architecture overview
 
-> **Status.** Phase F0 delivered only the repository foundations. Everything in this document about
-> packages, flows and protocols is the planned design. The contract phase (F1) and the spikes may
-> change it, and each change updates this document.
+> **Status.** Phase F0 delivered the repository foundations and phase F1 the
+> [contract specification](../spec/overview.md). Flows and runtime packages described here are still
+> the planned design. The spikes may change it, and each change updates this document.
 
 ## What Repsia does
 
@@ -35,8 +35,8 @@ write back and compares `base` against `head`.
 | provider-mock     | `examples/provider-mock` | Deterministic fake HTTP provider                                                       | Contact real services             | F2       |
 | spikes            | `spikes/`                | Disposable experiments                                                                 | Enter the build                   | S1 to S5 |
 
-What exists today: `tools/repo-checks` (comment, sign-off and secret file checks), and the empty `examples/` and
-`spikes/` workspace packages.
+What exists today: `packages/spec`, `tools/repo-checks` (comment, sign-off and secret file checks),
+and the empty `examples/` and `spikes/` workspace packages.
 
 ## Dependencies between packages
 
@@ -101,7 +101,7 @@ Every failure on this path is swallowed and counted: capture fails open.
 
 The SDK reads recordings from `REPSIA_SNAPSHOT_DIR` and writes results under `REPSIA_RESULTS_DIR`.
 There are no control ports, which keeps replay easy to debug and to implement in other languages.
-The contract phase defines the layout and the full list of variables.
+The [specification](../spec/overview.md#replay-file-protocol) defines the layout and the variables.
 
 ### Exit codes
 
@@ -123,10 +123,16 @@ The contract phase defines the layout and the full list of variables.
 
 Threats and mitigations are in the [threat model](../threat-model.md).
 
-## Design decisions to record in their phase
+## Design decisions
 
-- JSON Schema 2020-12 is the contract's source of truth, so SDKs in other languages can conform (F1).
-- The user declares the resulting entities through an outcome resolver per route (F1).
+Recorded: the contract's source of truth ([ADR-0006](../adr/0006-contract-schema-language.md)),
+the replay file protocol ([ADR-0007](../adr/0007-replay-file-protocol.md)), outcome resolvers
+([ADR-0008](../adr/0008-outcome-resolver-model.md)), canonical JSON and matching
+([ADR-0009](../adr/0009-canonical-json-and-match-key.md)) and the contract's bounds
+([ADR-0010](../adr/0010-bounded-and-closed-contract.md)).
+
+To record in their phase:
+
 - Noise is detected by running `base` twice, with declarative rules for the rest (S5, F5).
 - The sequence of outbound calls is compared, besides responses, entities and events (F5).
 - Coverage is collected in the window, never in production (S3, F9).
